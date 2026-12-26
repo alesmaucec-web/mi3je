@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Mi3je</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #162032;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #d97706;
+      --danger: #ef4444;
+      --ales: #3b82f6;
+      --natasa: #a855f7;
+      --alja: #f97316;
+      --nav-h: 66px;
+    }
+
+    * { box-sizing: border-box; min-width: 0; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+
+    .header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+
+    .sync-badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .sync-badge.live {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.4);
+    }
+
+    .sync-badge.err {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    main {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px 12px calc(var(--nav-h) + 88px + env(safe-area-inset-bottom));
+      display: grid;
+      gap: 12px;
+    }
+
+    button, select, input {
+      font-size: 16px;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      max-width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    button.ok { background: #15803d; border-color: #15803d; color: #fff; }
+    button.warn { background: var(--warn); border-color: var(--warn); color: #fff; }
+    button.danger { background: #991b1b; border-color: #ef4444; color: #fff; }
+    button.ghost { background: transparent; min-height: 36px; padding: 6px 9px; font-size: 0.9rem; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .trip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .group { margin-top: 6px; }
+    .group-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      margin-bottom: 7px;
+      border-left: 4px solid var(--border);
+    }
+
+    .item.user-Aleš { border-left-color: var(--ales); }
+    .item.user-Nataša { border-left-color: var(--natasa); }
+    .item.user-Alja { border-left-color: var(--alja); }
+    .item.done .name { text-decoration: line-through; color: var(--muted); }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .item-left input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+    }
+
+    .tag.weekly {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+    }
+
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .hidden { display: none !important; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stack { display: grid; gap: 8px; }
+
+    .qty-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .qty-row input { width: 100%; }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .picker-btn {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    .fab {
+      position: fixed;
+      right: max(16px, calc((100vw - 540px) / 2 + 16px));
+      bottom: calc(var(--nav-h) + 14px + env(safe-area-inset-bottom));
+      z-index: 28;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      font-size: 1.8rem;
+      line-height: 1;
+      padding: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .nav-btn {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 4px;
+      min-height: var(--nav-h);
+      font-size: 0.78rem;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+      display: grid;
+      gap: 10px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .group-option {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Mi3je</h1>
+        <select id="activeUser" aria-label="Aktivni član">
+          <option value="Aleš">Aleš</option>
+          <option value="Nataša">Nataša</option>
+          <option value="Alja">Alja</option>
+        </select>
+        <span id="syncStatus" class="sync-badge">● Povezujem...</span>
+      </div>
+      <button id="btnPreview">Predogled</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-list" class="card">
+      <div class="trip-bar">
+        <span class="pill" id="currentTripInfo">Tekoči nakup: 0 računov (0,00 €)</span>
+        <button class="warn" id="btnCheckoutOpen">Zaključek nakupa</button>
+      </div>
+      <div id="listContainer"></div>
+    </section>
+
+    <section id="tab-weekly" class="card hidden">
+      <h2 style="margin:0;font-size:1.1rem">Stalni tedenski artikli</h2>
+      <p class="muted" style="margin:0">Samodejno se prenesejo na nov seznam ob zaključku nakupa.</p>
+      <div id="weeklyContainer"></div>
+    </section>
+
+    <section id="tab-history" class="card hidden">
+      <h2 style="margin:0;font-size:1.1rem">Zgodovina in statistika</h2>
+      <div class="row">
+        <label class="muted">Od: <input type="date" id="statFrom" /></label>
+        <label class="muted">Do: <input type="date" id="statTo" /></label>
+      </div>
+      <div id="statsSummary" class="box"></div>
+      <div id="historyContainer"></div>
+    </section>
+
+    <section id="tab-data" class="card hidden">
+      <h2 style="margin:0;font-size:1.1rem">Upravljanje podatkov</h2>
+      <div class="row">
+        <button id="btnExport">Izvozi JSON</button>
+        <button id="btnImportTrigger">Uvozi JSON</button>
+        <input type="file" id="importFile" accept="application/json" class="hidden" />
+      </div>
+
+      <div class="box stack">
+        <strong>Tekoči računi</strong>
+        <div id="dataReceiptsContainer"></div>
+      </div>
+
+      <div class="box stack">
+        <strong>Katalog predlogov</strong>
+        <div id="dataCatalogContainer"></div>
+      </div>
+
+      <div class="box stack">
+        <strong>Obvestila</strong>
+        <button class="ghost" id="btnClearLogs">Počisti obvestila</button>
+        <div id="logContainer"></div>
+      </div>
+
+      <div class="box stack">
+        <strong>Lokalni pomnilnik (samo ta naprava)</strong>
+        <button class="danger" id="btnResetLocal">Ponastavi lokalne podatke</button>
+      </div>
+    </section>
+  </main>
+
+  <button class="primary fab" id="btnOpenAdd" aria-label="Dodaj artikel">+</button>
+
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="list"><span>🛒</span><span>Seznam</span></button>
+      <button class="nav-btn" data-tab="weekly"><span>🔁</span><span>Stalni</span></button>
+      <button class="nav-btn" data-tab="history"><span>📊</span><span>Zgodovina</span></button>
+      <button class="nav-btn" data-tab="data"><span>⚙️</span><span>Podatki</span></button>
+    </div>
+  </nav>
+
+  <!-- Predal za dodajanje artikla -->
+  <div class="sheet-backdrop" id="addSheet">
+    <div class="sheet">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">Dodaj artikel</h3>
+        <button class="ghost" data-close="addSheet">✕</button>
+      </div>
+      <form id="addForm" class="stack">
+        <input id="itemName" list="knownItemsList" placeholder="Artikel (npr. Mleko, Kruh...)" required />
+        <datalist id="knownItemsList"></datalist>
+
+        <div class="qty-row">
+          <button type="button" id="btnQtyMinus">−</button>
+          <input id="itemQty" value="1 kos" placeholder="Količina" />
+          <button type="button" id="btnQtyPlus">+</button>
+        </div>
+
+        <div class="presets">
+          <button type="button" class="ghost" data-qty="1 kos">1 kos</button>
+          <button type="button" class="ghost" data-qty="2 l">2 l</button>
+          <button type="button" class="ghost" data-qty="500 g">500 g</button>
+        </div>
+
+        <button type="button" class="picker-btn" id="btnPickGroup">
+          <span>
+            <span class="muted" style="display:block;font-size:0.75rem">Blagovna skupina (11)</span>
+            <strong id="selectedGroupLabel">Sadje in zelenjava</strong>
+          </span>
+          <span>▾</span>
+        </button>
+
+        <label class="row muted">
+          <input type="checkbox" id="itemWeekly" style="width:20px;height:20px" />
+          Stalni tedenski artikel
+        </label>
+
+        <button class="primary" type="submit">Shrani na seznam</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Izbirnik 11 blagovnih skupin -->
+  <div class="sheet-backdrop" id="groupSheet">
+    <div class="sheet">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">Izberi blagovno skupino</h3>
+        <button class="ghost" data-close="groupSheet">✕</button>
+      </div>
+      <div id="groupOptions" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- Predogled listka -->
+  <div class="sheet-backdrop" id="previewSheet">
+    <div class="sheet">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">Predogled nakupovalnega listka</h3>
+        <button class="ghost" data-close="previewSheet">✕</button>
+      </div>
+      <pre id="previewText"></pre>
+      <div class="row">
+        <button class="primary" id="btnCopyPreview">Kopiraj</button>
+        <button class="ok" id="btnDownloadPreview">Prenesi (.txt)</button>
+        <button data-close="previewSheet">Zapri</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zaključek nakupa -->
+  <div class="sheet-backdrop" id="checkoutSheet">
+    <div class="sheet">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">Zaključek nakupa</h3>
+        <button class="ghost" data-close="checkoutSheet">✕</button>
+      </div>
+      <label class="stack muted">Trgovina
+        <input id="storeName" list="storeList" placeholder="npr. Mercator, Spar, Lidl..." />
+        <datalist id="storeList">
+          <option value="Mercator"></option>
+          <option value="Spar"></option>
+          <option value="Lidl"></option>
+          <option value="Hofer"></option>
+          <option value="Tuš"></option>
+        </datalist>
+      </label>
+      <label class="stack muted">Znesek (€)
+        <input id="storeAmount" type="number" step="0.01" min="0" placeholder="0.00" />
+      </label>
+      <div id="currentReceiptsList" class="muted"></div>
+      <div class="row">
+        <button class="primary" id="btnNextStore">Naslednja trgovina</button>
+        <button class="ok" id="btnFinishTrip">Zaključi nakup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aplikacijska logika -->
+  <script>
+    const GROUPS = [
+      "Sadje in zelenjava",
+      "Meso, ribe in delikatesa",
+      "Mlečni izdelki in jajca",
+      "Kruh in pekovski izdelki",
+      "Osnovna živila in konzerve",
+      "Pijača",
+      "Zamrznjeno",
+      "Sladkarije in prigrizki",
+      "Čistila in gospodinjstvo",
+      "Osebna nega in kozmetika",
+      "Ostalo"
+    ];
+
+    const STORAGE_KEY = "mi3je_v1";
+    const USER_KEY = "mi3je_active_user";
+    let groupPickerTarget = "add";
+    let selectedGroup = GROUPS[0];
+    let resetArmed = false;
+
+    function uid() {
+      return Math.random().toString(36).slice(2, 10);
+    }
+
+    function defaultState() {
+      return {
+        updatedAt: 0,
+        catalog: {
+          "Mleko": { group: "Mlečni izdelki in jajca", qty: "2 l", weekly: true },
+          "Kruh": { group: "Kruh in pekovski izdelki", qty: "1 kos", weekly: true },
+          "Jajca": { group: "Mlečni izdelki in jajca", qty: "10 kos", weekly: true }
+        },
+        items: [
+          { id: uid(), name: "Mleko", qty: "2 l", group: "Mlečni izdelki in jajca", author: "Aleš", weekly: true, done: false },
+          { id: uid(), name: "Kruh", qty: "1 kos", group: "Kruh in pekovski izdelki", author: "Nataša", weekly: true, done: false },
+          { id: uid(), name: "Jajca", qty: "10 kos", group: "Mlečni izdelki in jajca", author: "Alja", weekly: true, done: false }
+        ],
+        currentReceipts: [],
+        history: [],
+        logs: ["Mi3je pripravljen."]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let localUser = localStorage.getItem(USER_KEY) || "Aleš";
+
+    function saveLocalOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function commitState() {
+      state.updatedAt = Date.now();
+      state.updatedBy = localUser;
+      saveLocalOnly();
+      if (window.pushCloudState) {
+        window.pushCloudState(state);
+      }
+      renderAll();
+    }
+
+    function logMsg(msg) {
+      const t = new Date().toLocaleTimeString("sl-SI", { hour: "2-digit", minute: "2-digit" });
+      state.logs = state.logs || [];
+      state.logs.unshift(`[${t}] ${msg}`);
+      state.logs = state.logs.slice(0, 60);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function escJs(s) {
+      return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function setGroupLabel() {
+      document.getElementById("selectedGroupLabel").textContent = selectedGroup;
+    }
+
+    function renderAll() {
+      document.getElementById("activeUser").value = localUser;
+      setGroupLabel();
+
+      const receipts = state.currentReceipts || [];
+      const items = state.items || [];
+      const catalog = state.catalog || {};
+
+      const sum = receipts.reduce((a, r) => a + r.amount, 0);
+      document.getElementById("currentTripInfo").textContent =
+        `Tekoči nakup: ${receipts.length} računov (${sum.toFixed(2)} €)`;
+
+      document.getElementById("knownItemsList").innerHTML = Object.keys(catalog)
+        .sort((a, b) => a.localeCompare(b, "sl"))
+        .map(k => `<option value="${esc(k)}"></option>`)
+        .join("");
+
+      const listEl = document.getElementById("listContainer");
+      listEl.innerHTML = GROUPS.map(group => {
+        const rows = items.filter(i => i.group === group);
+        if (!rows.length) return "";
+        return `
+          <div class="group">
+            <div class="group-title"><span>${esc(group)}</span><span>${rows.length}</span></div>
+            ${rows.map(item => `
+              <div class="item user-${esc(item.author)} ${item.done ? "done" : ""}">
+                <div class="item-left">
+                  <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleItem('${item.id}')" />
+                  <span class="name"><strong>${esc(item.name)}</strong> <span class="muted">(${esc(item.qty)})</span></span>
+                  <span class="tag">${esc(item.author)}</span>
+                  ${item.weekly ? `<span class="tag weekly">Stalni</span>` : ""}
+                </div>
+                <button class="ghost" onclick="deleteItem('${item.id}')">✕</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("") || `<p class="muted" style="margin:0">Seznam je prazen. Tapni + spodaj za dodajanje.</p>`;
+
+      const weekly = Object.entries(catalog).filter(([, v]) => v.weekly);
+      document.getElementById("weeklyContainer").innerHTML = weekly.length
+        ? weekly.map(([name, info]) => `
+            <div class="item">
+              <div><strong>${esc(name)}</strong> <span class="muted">(${esc(info.qty)} · ${esc(info.group)})</span></div>
+              <button class="ghost" onclick="toggleCatalogWeekly('${escJs(name)}')">Umakni</button>
+            </div>
+          `).join("")
+        : `<p class="muted" style="margin:0">Ni stalnih artiklov.</p>`;
+
+      renderHistory();
+      renderDataTab();
+    }
+
+    function renderHistory() {
+      const history = state.history || [];
+      const fromV = document.getElementById("statFrom").value;
+      const toV = document.getElementById("statTo").value;
+      const filtered = history.filter(t => {
+        const d = t.date.slice(0, 10);
+        if (fromV && d < fromV) return false;
+        if (toV && d > toV) return false;
+        return true;
+      });
+
+      const byStore = {};
+      let total = 0;
+      for (const trip of filtered) {
+        for (const r of (trip.receipts || [])) {
+          byStore[r.store] = (byStore[r.store] || 0) + r.amount;
+          total += r.amount;
+        }
+      }
+
+      document.getElementById("statsSummary").innerHTML = `
+        <div><strong>Skupaj:</strong> ${total.toFixed(2)} € (${filtered.length} nakupov)</div>
+        <div class="muted">${Object.entries(byStore).map(([s, v]) => `${esc(s)}: ${v.toFixed(2)} €`).join(" · ") || "Ni računov"}</div>
+      `;
+
+      document.getElementById("historyContainer").innerHTML = filtered.length
+        ? filtered.map(trip => `
+            <div class="box" style="margin-bottom:8px">
+              <div class="row" style="justify-content:space-between">
+                <strong>${new Date(trip.date).toLocaleDateString("sl-SI")}</strong>
+                <div class="row">
+                  <strong>${(trip.total || 0).toFixed(2)} €</strong>
+                  <button class="ghost" onclick="deleteTrip('${trip.id}')">Briši</button>
+                </div>
+              </div>
+              <div class="muted">${(trip.receipts || []).map(r => `${esc(r.store)} (${r.amount.toFixed(2)} €)`).join(", ") || "Brez računov"}</div>
+            </div>
+          `).join("")
+        : `<p class="muted" style="margin:0">V izbranem obdobju ni nakupov.</p>`;
+    }
+
+    function renderDataTab() {
+      const receipts = state.currentReceipts || [];
+      const catalog = state.catalog || {};
+      const logs = state.logs || [];
+
+      document.getElementById("dataReceiptsContainer").innerHTML = receipts.length
+        ? receipts.map((r, idx) => `
+            <div class="item">
+              <span>${esc(r.store)} — <strong>${r.amount.toFixed(2)} €</strong></span>
+              <button class="ghost" onclick="deleteReceipt(${idx})">Briši</button>
+            </div>
+          `).join("")
+        : `<span class="muted">Ni tekočih računov.</span>`;
+
+      const cEntries = Object.entries(catalog).sort((a, b) => a[0].localeCompare(b[0], "sl"));
+      document.getElementById("dataCatalogContainer").innerHTML = cEntries.length
+        ? cEntries.map(([name, info]) => `
+            <div class="item">
+              <div style="min-width:0">
+                <strong>${esc(name)}</strong>
+                <div class="muted" style="font-size:0.8rem">${esc(info.group)} · ${esc(info.qty)}</div>
+              </div>
+              <div class="row">
+                <button class="ghost" onclick="openCatalogGroupPicker('${escJs(name)}')">Skupina</button>
+                <button class="ghost" onclick="deleteCatalogItem('${escJs(name)}')">✕</button>
+              </div>
+            </div>
+          `).join("")
+        : `<span class="muted">Katalog je prazen.</span>`;
+
+      document.getElementById("logContainer").innerHTML = logs
+        .map(l => `<div class="item" style="font-size:0.85rem">${esc(l)}</div>`)
+        .join("");
+    }
+
+    function openSheet(id) { document.getElementById(id).classList.add("open"); }
+    function closeSheet(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.querySelectorAll("[data-close]").forEach(el => {
+      el.addEventListener("click", () => closeSheet(el.dataset.close));
+    });
+
+    document.querySelectorAll(".sheet-backdrop").forEach(bg => {
+      bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["list", "weekly", "history", "data"].forEach(t => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        });
+        document.getElementById("btnOpenAdd").classList.toggle("hidden", tab !== "list");
+      });
+    });
+
+    document.getElementById("activeUser").addEventListener("change", e => {
+      localUser = e.target.value;
+      localStorage.setItem(USER_KEY, localUser);
+    });
+
+    document.getElementById("btnOpenAdd").addEventListener("click", () => {
+      openSheet("addSheet");
+      setTimeout(() => document.getElementById("itemName").focus(), 80);
+    });
+
+    document.querySelectorAll("[data-qty]").forEach(b => {
+      b.addEventListener("click", () => {
+        document.getElementById("itemQty").value = b.dataset.qty;
+      });
+    });
+
+    function stepQty(delta) {
+      const inp = document.getElementById("itemQty");
+      const m = inp.value.trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
+      if (!m) return;
+      const num = Math.max(1, parseFloat(m[1].replace(",", ".")) + delta);
+      inp.value = `${num} ${m[2] || "kos"}`.trim();
+    }
+
+    document.getElementById("btnQtyMinus").addEventListener("click", () => stepQty(-1));
+    document.getElementById("btnQtyPlus").addEventListener("click", () => stepQty(1));
+
+    function openGroupSheet(target) {
+      groupPickerTarget = target;
+      document.getElementById("groupOptions").innerHTML = GROUPS.map(g => `
+        <button type="button" class="group-option" onclick="pickGroup('${escJs(g)}')">${esc(g)}</button>
+      `).join("");
+      openSheet("groupSheet");
+    }
+
+    document.getElementById("btnPickGroup").addEventListener("click", () => openGroupSheet("add"));
+    window.openCatalogGroupPicker = name => openGroupSheet(name);
+
+    window.pickGroup = g => {
+      if (groupPickerTarget === "add") {
+        selectedGroup = g;
+        setGroupLabel();
+      } else if (state.catalog && state.catalog[groupPickerTarget]) {
+        state.catalog[groupPickerTarget].group = g;
+        (state.items || []).forEach(i => { if (i.name === groupPickerTarget) i.group = g; });
+        logMsg(`${localUser}: skupina ${groupPickerTarget} → ${g}`);
+        commitState();
+      }
+      closeSheet("groupSheet");
+    };
+
+    document.getElementById("itemName").addEventListener("input", e => {
+      const entry = (state.catalog || {})[e.target.value.trim()];
+      if (entry) {
+        selectedGroup = entry.group;
+        setGroupLabel();
+        document.getElementById("itemWeekly").checked = !!entry.weekly;
+      }
+    });
+
+    document.getElementById("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("itemName").value.trim();
+      if (!name) return;
+      const qty = document.getElementById("itemQty").value.trim() || "1 kos";
+      const weekly = document.getElementById("itemWeekly").checked;
+
+      state.catalog = state.catalog || {};
+      state.items = state.items || [];
+      state.catalog[name] = { group: selectedGroup, qty, weekly };
+      state.items.push({
+        id: uid(),
+        name,
+        qty,
+        group: selectedGroup,
+        author: localUser,
+        weekly,
+        done: false
+      });
+      logMsg(`${localUser}: + ${name} (${qty})`);
+      document.getElementById("itemName").value = "";
+      document.getElementById("itemQty").value = "1 kos";
+      document.getElementById("itemWeekly").checked = false;
+      closeSheet("addSheet");
+      commitState();
+    });
+
+    window.toggleItem = id => {
+      const it = (state.items || []).find(x => x.id === id);
+      if (!it) return;
+      it.done = !it.done;
+      commitState();
+    };
+
+    window.deleteItem = id => {
+      state.items = (state.items || []).filter(x => x.id !== id);
+      commitState();
+    };
+
+    window.toggleCatalogWeekly = name => {
+      if (state.catalog && state.catalog[name]) state.catalog[name].weekly = false;
+      (state.items || []).forEach(i => { if (i.name === name) i.weekly = false; });
+      commitState();
+    };
+
+    window.deleteCatalogItem = name => {
+      if (state.catalog) delete state.catalog[name];
+      commitState();
+    };
+
+    window.deleteReceipt = idx => {
+      state.currentReceipts = state.currentReceipts || [];
+      state.currentReceipts.splice(idx, 1);
+      commitState();
+    };
+
+    window.deleteTrip = id => {
+      state.history = (state.history || []).filter(t => t.id !== id);
+      commitState();
+    };
+
+    document.getElementById("btnClearLogs").addEventListener("click", () => {
+      state.logs = [];
+      commitState();
+    });
+
+    document.getElementById("btnResetLocal").addEventListener("click", () => {
+      const btn = document.getElementById("btnResetLocal");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "Potrdi ponastavitev (klikni znova)";
+        setTimeout(() => {
+          resetArmed = false;
+          btn.textContent = "Ponastavi lokalne podatke";
+        }, 4000);
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      resetArmed = false;
+      btn.textContent = "Ponastavi lokalne podatke";
+      saveLocalOnly();
+      renderAll();
+    });
+
+    document.getElementById("btnPreview").addEventListener("click", () => {
+      const lines = [`Mi3je (${new Date().toLocaleDateString("sl-SI")})`, ""];
+      for (const g of GROUPS) {
+        const rows = (state.items || []).filter(i => i.group === g);
+        if (!rows.length) continue;
+        lines.push(`— ${g} —`);
+        for (const r of rows) {
+          lines.push(`${r.done ? "[x]" : "[ ]"} ${r.name} (${r.qty}) – ${r.author}`);
+        }
+        lines.push("");
+      }
+      document.getElementById("previewText").textContent = lines.join("\n").trim() || "Seznam je prazen.";
+      openSheet("previewSheet");
+    });
+
+    document.getElementById("btnCopyPreview").addEventListener("click", async () => {
+      const txt = document.getElementById("previewText").textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        alert("Seznam je kopiran.");
+      } catch {
+        alert("Kopiranje ni uspelo.");
+      }
+    });
+
+    document.getElementById("btnDownloadPreview").addEventListener("click", () => {
+      const txt = document.getElementById("previewText").textContent;
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mi3je-${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function openCheckout() {
+      const receipts = state.currentReceipts || [];
+      document.getElementById("currentReceiptsList").textContent = receipts.length
+        ? "Računi: " + receipts.map(r => `${r.store} (${r.amount.toFixed(2)} €)`).join(", ")
+        : "Še ni vpisanih računov.";
+      document.getElementById("storeName").value = "";
+      document.getElementById("storeAmount").value = "";
+      openSheet("checkoutSheet");
+    }
+
+    function addReceipt() {
+      const store = document.getElementById("storeName").value.trim() || "Trgovina";
+      const amount = parseFloat(document.getElementById("storeAmount").value || "0");
+      state.currentReceipts = state.currentReceipts || [];
+      if (amount > 0 || document.getElementById("storeName").value.trim()) {
+        state.currentReceipts.push({ store, amount: isNaN(amount) ? 0 : amount });
+      }
+    }
+
+    document.getElementById("btnCheckoutOpen").addEventListener("click", openCheckout);
+
+    document.getElementById("btnNextStore").addEventListener("click", () => {
+      addReceipt();
+      closeSheet("checkoutSheet");
+      commitState();
+    });
+
+    document.getElementById("btnFinishTrip").addEventListener("click", () => {
+      addReceipt();
+      const receipts = state.currentReceipts || [];
+      const total = receipts.reduce((s, r) => s + r.amount, 0);
+      state.history = state.history || [];
+      state.history.unshift({
+        id: uid(),
+        date: new Date().toISOString(),
+        receipts: [...receipts],
+        total
+      });
+      state.items = Object.entries(state.catalog || {})
+        .filter(([, v]) => v.weekly)
+        .map(([name, v]) => ({
+          id: uid(),
+          name,
+          qty: v.qty,
+          group: v.group,
+          author: localUser,
+          weekly: true,
+          done: false
+        }));
+      state.currentReceipts = [];
+      logMsg(`${localUser}: nakup zaključen (${total.toFixed(2)} €).`);
+      closeSheet("checkoutSheet");
+      commitState();
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mi3je-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnImportTrigger").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        state = { ...defaultState(), ...JSON.parse(await file.text()) };
+        logMsg(`${localUser}: uvožen JSON.`);
+        commitState();
+      } catch {
+        alert("Neveljavna JSON datoteka.");
+      }
+    });
+
+    document.getElementById("statFrom").addEventListener("change", renderHistory);
+    document.getElementById("statTo").addEventListener("change", renderHistory);
+
+    // Prejem posodobitve iz oblaka
+    window.addEventListener("mi3je:remote-update", e => {
+      state = { ...defaultState(), ...e.detail };
+      saveLocalOnly();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+
+  <!-- Firebase sinhronizacija v živo -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const badge = document.getElementById("syncStatus");
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBaftur7yGQK1v6McpblEgUx6ciZ3F-llY",
+  authDomain: "mi3je-174bd.firebaseapp.com",
+  databaseURL: "https://mi3je-174bd-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "mi3je-174bd",
+    };
+
+    const ROOM_ID = "mi3je-druzina-spremeni-me";
+
+    if (FIREBASE_CONFIG.apiKey === "TVOJ_API_KEY") {
+      badge.textContent = "● Lokalno";
+      badge.className = "sync-badge err";
+    } else {
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getDatabase(app);
+        const stateRef = ref(db, `rooms/${ROOM_ID}/state`);
+        let applyingRemote = false;
+
+        window.pushCloudState = function(nextState) {
+          if (applyingRemote) return;
+          set(stateRef, nextState)
+            .then(() => {
+              badge.textContent = "● V živo";
+              badge.className = "sync-badge live";
+            })
+            .catch(err => {
+              console.error("Napaka pri zapisu:", err);
+              badge.textContent = "● Napaka";
+              badge.className = "sync-badge err";
+            });
+        };
+
+        onValue(stateRef, snap => {
+          badge.textContent = "● V živo";
+          badge.className = "sync-badge live";
+          const remote = snap.val();
+          if (!remote) return;
+          const localRaw = localStorage.getItem("mi3je_v1");
+          const local = localRaw ? JSON.parse(localRaw) : null;
+          if (local && (local.updatedAt || 0) >= (remote.updatedAt || 0)) return;
+
+          applyingRemote = true;
+          window.dispatchEvent(new CustomEvent("mi3je:remote-update", { detail: remote }));
+          applyingRemote = false;
+        }, err => {
+          console.error("Napaka pri povezavi:", err);
+          badge.textContent = "● Brez povezave";
+          badge.className = "sync-badge err";
+        });
+      } catch (e) {
+        console.error(e);
+        badge.textContent = "● Lokalno";
+        badge.className = "sync-badge err";
+      }
+    }
+  </script>
+</body>
+</html>
